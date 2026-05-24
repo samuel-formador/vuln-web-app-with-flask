@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="card shadow border-0">
+
+    <div class="card-body">
+
+        <h3 class="mb-4">
+            <i class="fa-solid fa-user"></i>
+            Perfil
+        </h3>
+
+        <p><strong>Nome:</strong> {{ user.first_name }}</p>
+        <p><strong>Apelido:</strong> {{ user.last_name }}</p>
+        <p><strong>E-mail:</strong> {{ user.email }}</p>
+        <p><strong>Contacto:</strong> {{ user.phone }}</p>
+        <p><strong>NIF:</strong> {{ user.nif }}</p>
+
+    </div>
+
+</div>
+
+{% endblock %}

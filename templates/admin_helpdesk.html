@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2 class="mb-4">
+    Helpdesk
+</h2>
+
+{% for ticket in tickets %}
+
+<div class="card shadow-sm mb-4 border-0">
+    
+    <div class="card-body">
+        
+        <h5>{{ ticket.subject }}</h5>
+        
+        <div class="border rounded p-2 mb-2">
+            
+            {% for msg in messages %}
+                            
+                {% if msg.ticket_id == ticket.id %}
+
+                    <small class="text-muted">
+                        Utilizador: {{ msg.user.first_name }} {{ msg.user.last_name }}
+                    </small>
+
+                    <p class="mb-0">
+                        {{ msg.message  | safe }}
+                    </p>
+
+                {% endif %}
+
+            {% endfor %}
+
+        </div>
+
+        <form method="POST"
+              action="/admin/helpdesk/{{ ticket.id }}">
+
+            <div class="mb-3">
+
+                <textarea name="message"
+                          class="form-control"
+                          placeholder="Responder ao utilizador"></textarea>
+
+            </div>
+
+            <button class="btn btn-dark">
+                Responder
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endfor %}
+
+{% endblock %}
